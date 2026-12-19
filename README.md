@@ -8,11 +8,11 @@ Java algorithm practice repository maintained by Tanishak Tyagi.
 
 | Metric | Repository progress |
 |---|---:|
-| Java solutions committed | 8 |
-| Easy | 5 |
-| Medium | 3 |
+| Java solutions committed | 12 |
+| Easy | 8 |
+| Medium | 4 |
 | Hard | 0 |
-| Local test cases included | 5 |
+| Local test cases included | At least 18 new checks across the two standalone array/DP test suites |
 | LeetCode accepted submissions verified | Not verified |
 
 These figures describe the files currently tracked here, not the user's official LeetCode account statistics.
@@ -32,10 +32,27 @@ These figures describe the files currently tracked here, not the user's official
 
 | 53 | [Maximum Subarray](https://leetcode.com/problems/maximum-subarray/) | Medium | Kadane's Algorithm | [Java](solutions/arrays/MaximumSubarray.java) · [Explanation](solutions/arrays/MaximumSubarray.md) | Unverified |
 
+| 704 | [Binary Search](https://leetcode.com/problems/binary-search/) | Easy | Binary Search | [Java](solutions/arrays/BinarySearch.java) | Unverified |
+| 283 | [Move Zeroes](https://leetcode.com/problems/move-zeroes/) | Easy | Two Pointers | [Java](solutions/arrays/MoveZeroes.java) | Unverified |
+| 55 | [Jump Game](https://leetcode.com/problems/jump-game/) | Medium | Greedy | [Java](solutions/arrays/JumpGame.java) | Unverified |
+| 70 | [Climbing Stairs](https://leetcode.com/problems/climbing-stairs/) | Easy | Dynamic Programming | [Java](solutions/dp/ClimbingStairs.java) | Unverified |
+
+## Greedy and DP notes
+
+Jump Game maintains the farthest reachable index; it stops when the next index is unreachable. Climbing Stairs uses the recurrence f(n) = f(n-1) + f(n-2), keeping only two previous values. Both use O(n) time and O(1) auxiliary space.
+
+Run the standalone tests from the repository root:
+
+```sh
+mkdir -p /tmp/dsa-tests
+javac -d /tmp/dsa-tests solutions/arrays/JumpGame.java solutions/dp/ClimbingStairs.java tests/GreedyAndDpTest.java
+java -cp /tmp/dsa-tests GreedyAndDpTest
+```
+
 ## Quality checks
 
 - **Java Validation:** compiles each Java solution independently using Java 21.
-- **Java Solution Tests:** executes test cases for both solutions.
+- **Java Solution Tests:** runs configured test cases; standalone tests can also be run with the commands above.
 - A committed solution is not proof of an accepted LeetCode submission.
 - CI passing does not guarantee complete correctness against hidden test cases.
 - New entries should include explanation, complexity, and tests before marking them reviewed.
