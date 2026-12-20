@@ -12,7 +12,7 @@ Java algorithm practice repository maintained by Tanishak Tyagi.
 | Easy | 8 |
 | Medium | 4 |
 | Hard | 0 |
-| Local test cases included | At least 18 new checks across the two standalone array/DP test suites |
+| Local test checks | 23 across three standalone test suites |
 | LeetCode accepted submissions verified | Not verified |
 
 These figures describe the files currently tracked here, not the user's official LeetCode account statistics.
@@ -47,7 +47,13 @@ Run the standalone tests from the repository root:
 mkdir -p /tmp/dsa-tests
 javac -d /tmp/dsa-tests solutions/arrays/JumpGame.java solutions/dp/ClimbingStairs.java tests/GreedyAndDpTest.java
 java -cp /tmp/dsa-tests GreedyAndDpTest
+javac -d /tmp/dsa-tests solutions/arrays/MaximumSubarray.java tests/MaximumSubarrayTest.java
+java -cp /tmp/dsa-tests MaximumSubarrayTest
 ```
+
+## Maximum Subarray test coverage
+
+`tests/MaximumSubarrayTest.java` checks the standard mixed-sign example, an all-negative array, a single-element array, all-zero values, and a mixed array whose maximum subarray ends at the final element. Run it with the third command above.
 
 ## Quality checks
 
